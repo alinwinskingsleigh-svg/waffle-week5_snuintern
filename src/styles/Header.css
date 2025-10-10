@@ -1,0 +1,50 @@
+/* src/styles/Header.css */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background-color: #ffffff;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
+    color: #1e88e5; /* 동아리 느낌의 파란색 */
+}
+
+.auth-buttons, .user-info {
+    display: flex;
+    align-items: center;
+}
+
+.user-name {
+    margin-right: 20px;
+    font-weight: 600;
+    color: #333;
+    font-size: 15px;
+}
+
+.nav-button {
+    background: none;
+    border: 1px solid #1e88e5;
+    color: #1e88e5;
+    padding: 8px 14px;
+    margin-left: 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    font-size: 15px;
+}
+
+.nav-button.primary {
+    background-color: #1e88e5;
+    color: white;
+}
+
+.nav-button:hover:not(:disabled) {
+    opacity: 0.9;
+}

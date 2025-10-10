@@ -1,0 +1,29 @@
+/* src/styles/Button.css */
+.custom-button {
+    padding: 12px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 10px;
+    transition: background-color 0.2s, opacity 0.2s;
+}
+
+.custom-button.primary {
+    background-color: #1e88e5;
+    color: white;
+}
+
+.custom-button.primary:hover:not(:disabled) {
+    background-color: #1565c0;
+}
+
+/* 필수 항목 미입력 시 비활성화 스타일 */
+.custom-button:disabled {
+    background-color: #b0c4de; 
+    opacity: 0.7;
+    cursor: not-allowed;
+}
