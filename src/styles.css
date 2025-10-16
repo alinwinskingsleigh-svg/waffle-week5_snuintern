@@ -5,9 +5,7 @@ body {
   margin: 0;
   padding: 0;
   color: #333;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  display: block;
   min-height: 100vh; /* 화면 세로 중앙 */
 }
 
@@ -22,9 +20,15 @@ body {
   background-color: #fff;
 }
 
+.nav-links {
+    display: flex; /* Flexbox 활성화 */
+    align-items: center; /* 내부 요소(span, button, link)들을 수직 중앙 정렬 */
+    gap: 15px; /* 내부 요소들 사이에 간격 추가 */
+}
+
 .nav-links a,
 .nav-links button {
-  margin-left: 20px;
+  margin-left: 15px;
   text-decoration: none;
   color: #333;
   background: none;
@@ -33,6 +37,13 @@ body {
   font-weight: 500;
 }
 
+.nav-links span {
+    font-weight: 600;
+    font-size: 15px;
+    
+    /* ⭐️ 핵심: 줄 바꿈을 강제로 막습니다. */
+    white-space: nowrap;
+}
 
 /* 폼 컨테이너 */
 .form-container {
@@ -46,6 +57,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 18px; /* 입력창, 버튼 간 간격 */
+  margin: 100px auto;
 }
 
 /* 제목 */
@@ -64,6 +76,7 @@ h2 {
   font-size: 14px;
   transition: border-color 0.2s, box-shadow 0.2s;
   box-sizing: border-box;
+  margin: 15px 0;
 }
 
 .form-container input:focus {
@@ -100,6 +113,7 @@ button {
   font-size: 15px;
   font-weight: 600;
   transition: background-color 0.2s, transform 0.1s;
+  margin: 30px 0 0 0;
 }
 
 button:hover {
@@ -110,6 +124,7 @@ button:hover {
 /* 비밀번호 입력 + 눈 아이콘 */
 .password-wrapper {
   position: relative;
+  margin: 15px 0; /* 위아래 12px, 좌우 0px 마진 예시 */
 }
 
 .toggle-eye {
@@ -119,13 +134,24 @@ button:hover {
   transform: translateY(-50%);
   cursor: pointer;
   user-select: none;
-  font-size: 16px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: #555;
-  transition: color 0.2s;
+  transition: color 0.15s ease, transform 0.08s ease;
+}
+
+.toggle-eye svg {
+  width: 18px;
+  height: 18px;
 }
 
 .toggle-eye:hover {
   color: #4c6ef5;
+  transform: translateY(-50%) scale(1.05);
 }
 
 /* 비밀번호 가이드라인 */
@@ -163,6 +189,7 @@ button:hover {
 @media (max-width: 480px) {
   .form-container {
     padding: 30px 20px;
+    margin: 50px 20px;
   }
 
   button {
